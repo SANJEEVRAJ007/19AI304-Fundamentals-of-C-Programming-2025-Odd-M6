@@ -33,7 +33,29 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+void displayIncrement(float step) {
+    static float val = 1.00;
+    val += step;
+    printf("%.2f  ", val);
+}
+
+int main() {
+    int input;
+    scanf("%d", &input);
+    if (input == 1) {
+        displayIncrement(100.25);
+        displayIncrement(100.25);
+        displayIncrement(100.25);
+        displayIncrement(100.25);
+        displayIncrement(100.75);
+    }
+    return 0;
+}
+
 # Output:
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +101,62 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+int divide(int a, int b) {
+    return a / b;
+}
+
+int main() {
+    int num1, num2, choice;
+    int (*operation)(int, int) = NULL;
+    printf("Enter two integers: ");
+    scanf("%d %d", &num1, &num2);
+    printf("\nSelect an operation:\n");
+    printf("1. Addition\n");
+    printf("2. Subtraction\n");
+    printf("3. Multiplication\n");
+    printf("4. Division\n");
+    printf("Enter your choice (1-4): ");
+    scanf("%d", &choice);
+    switch (choice) {
+        case 1:
+            operation = add;
+            break;
+        case 2:
+            operation = subtract;
+            break;
+        case 3:
+            operation = multiply;
+            break;
+        case 4:
+            if (num2 == 0) {
+                printf("Error: Division by zero is not allowed.\n");
+                return 1;
+            }
+            operation = divide;
+            break;
+        default:
+            printf("Invalid choice.\n");
+            return 1;
+    }
+    printf("Result: %d\n", operation(num1, num2));
+    return 0;
+}
 # Output:
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +200,52 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+struct Employee {
+    int empNo;
+    char name[50];
+    float salary;
+};
+int main() {
+    int n;
+    printf("Enter the number of employees: ");
+    scanf("%d", &n);
+    if (n <= 0) {
+        printf("Please enter a valid number of employees.\n");
+        return 1;
+    }
+    struct Employee emp[n];
+    for (int i = 0; i < n; i++) {
+        printf("\nEnter details for Employee %d:\n", i + 1);
+        printf("Employee Number: ");
+        scanf("%d", &emp[i].empNo);
+        getchar();
+        printf("Name: ");
+        fgets(emp[i].name, sizeof(emp[i].name), stdin);
+        emp[i].name[strcspn(emp[i].name, "\n")] = '\0';
+        printf("Salary: ");
+        scanf("%f", &emp[i].salary);
+    }
+    float maxSalary = emp[0].salary;
+    for (int i = 1; i < n; i++) {
+        if (emp[i].salary > maxSalary) {
+            maxSalary = emp[i].salary;
+        }
+    }
+    printf("\nEmployee(s) with the highest salary:\n");
+    for (int i = 0; i < n; i++) {
+        if (emp[i].salary == maxSalary) {
+            printf("Employee No: %d | Name: %s | Salary: %.2f\n",
+                   emp[i].empNo, emp[i].name, emp[i].salary);
+        }
+    }
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f400cd68-5f32-422d-a8e5-5e6a857b931c" />
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +288,59 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+#include <stdio.h>
+
+struct Date {
+    int day;
+    int month;
+    int year;
+};
+
+struct Person {
+    struct Date dob;
+    struct Date current;
+    int ageYears;
+    int ageMonths;
+    int ageDays;
+};
+
+void calculateAge(struct Person *p) {
+    int monthDays[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int curYear = p->current.year;
+    if ((curYear % 4 == 0 && curYear % 100 != 0) || (curYear % 400 == 0)) {
+        monthDays[1] = 29;
+    }
+    int d = p->current.day;
+    int m = p->current.month;
+    int y = p->current.year;
+    if (p->dob.day > d) {
+        int prevMonth = (m == 1) ? 12 : m - 1;
+        d += monthDays[prevMonth - 1];
+        m -= 1;
+    }
+    if (p->dob.month > m) {
+        y -= 1;
+        m += 12;
+    }
+    p->ageDays = d - p->dob.day;
+    p->ageMonths = m - p->dob.month;
+    p->ageYears = y - p->dob.year;
+}
+
+int main() {
+    struct Person person;
+    printf("Enter Date of Birth (DD MM YYYY): ");
+    scanf("%d %d %d", &person.dob.day, &person.dob.month, &person.dob.year);
+    printf("Enter Current Date (DD MM YYYY): ");
+    scanf("%d %d %d", &person.current.day, &person.current.month, &person.current.year);
+    calculateAge(&person);
+    printf("Present Age: %d years, %d months, %d days\n",
+           person.ageYears, person.ageMonths, person.ageDays);
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3072330c-1a76-45a3-b31a-afc37c1e7df6" />
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +376,25 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+union Data {
+    int num;
+    char ch;
+};
+
+int main() {
+    union Data d;
+    union Data *ptr = &d;
+    printf("Enter an integer value: ");
+    scanf("%d", &ptr->num);
+    printf("Value as integer: %d\n", ptr->num);
+    printf("Value as character: %c\n", ptr->ch);
+    return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/54a2f71f-a5fa-47da-94b4-a76f696a58d9" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
