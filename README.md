@@ -53,8 +53,8 @@ int main() {
     }
     return 0;
 }
-
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e2588e44-7618-4428-a5ea-651f774547e1" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -156,7 +156,7 @@ int main() {
     return 0;
 }
 # Output:
-
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6f426ddd-92ba-4e4e-909b-130f9d67f249" />
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
